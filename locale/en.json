@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Session cost pill",
-    "description": "Shows an estimated session cost in the composer dock, priced with DeepSeek list rates."
+    "description": "Cost bottom: shows an estimated session cost in the composer dock, priced with DeepSeek list rates."
   }
 }

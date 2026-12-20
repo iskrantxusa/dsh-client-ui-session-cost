@@ -1,9 +1,12 @@
 # dsh-client-ui-session-cost
 
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) client
-plugin that adds a **session cost** estimate to the composer statistics dock —
-the small row directly below the message input, next to the existing speed and
-token pills.
+plugin that adds a **session cost** estimate — a "cost bottom" — to the composer
+statistics dock, the small row directly below the message input, next to the
+existing speed and token pills.
+
+In plugin catalogs search for **cost-bottom** (or **cost bottom**): the package
+keywords, the market index, and the registry description all carry the name.
 
 ![The dock with the cost pill](preview.png)
 
@@ -64,11 +67,11 @@ installation selects it in `dsh.profile.bundles`, applies its
 ### From the release tarball
 
 Download
-[`dsh-client-ui-session-cost-0.1.1.tgz`](https://github.com/iskrantxusa/dsh-client-ui-session-cost/releases/download/v0.1.1/dsh-client-ui-session-cost-0.1.1.tgz)
+[`dsh-client-ui-session-cost-0.1.2.tgz`](https://github.com/iskrantxusa/dsh-client-ui-session-cost/releases/download/v0.1.2/dsh-client-ui-session-cost-0.1.2.tgz)
 and use **Plugins → Add plugin** with the local file, or:
 
 ```powershell
-dsh plugin add C:\path\to\dsh-client-ui-session-cost-0.1.1.tgz
+dsh plugin add C:\path\to\dsh-client-ui-session-cost-0.1.2.tgz
 ```
 
 ### Manual (only when you cannot use the plugin manager)

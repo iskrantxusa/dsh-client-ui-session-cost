@@ -1,7 +1,7 @@
 {
   "name": "dsh-client-ui-session-cost",
-  "version": "0.1.1",
-  "description": "Estimated session cost pill for the DeepSeek Harness composer dock",
+  "version": "0.1.2",
+  "description": "Estimated session cost pill (cost bottom) for the DeepSeek Harness composer dock",
   "license": "MIT",
   "author": "IskrantX",
   "homepage": "https://github.com/iskrantxusa/dsh-client-ui-session-cost#readme",
@@ -19,6 +19,9 @@
     "dsh-plugin",
     "bundle",
     "cost",
+    "cost-bottom",
+    "cost bottom",
+    "session cost",
     "tokens",
     "usage"
   ],
