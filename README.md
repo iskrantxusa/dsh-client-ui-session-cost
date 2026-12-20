@@ -18,18 +18,34 @@ Session streams.
 
 ## Install
 
+### From npm
+
+```powershell
+dsh plugin add dsh-client-ui-session-cost
+```
+
+Or in the Web GUI: **Sidebar → Plugins → Add plugin**, paste
+`dsh-client-ui-session-cost`, and install.
+
 ### From the Discover tab
 
-Turn on **Experimental plugins → Custom plugin markets**, open **Plugins →
-Discover → Add index source**, and enter:
+Turn on **Experimental plugins → Custom plugin indexes** (called "Custom plugin
+markets" on some builds), open **Plugins → Discover → Add index source**, and
+enter:
 
 ```
 https://raw.githubusercontent.com/iskrantxusa/dsh-client-ui-session-cost/main/market/index.json
 ```
 
+— the **IskrantX DSH plugins** index of both plugins — or the community registry:
+
+```
+https://dsh.works/awesome-dsh-plugins/market/index.json
+```
+
 The market lists **Session cost pill**; install the version you want after the
 usual confirmation. The index is plain format-1 JSON in
-[`market/index.json`](market/index.json) and is pinned to a Git commit.
+[`market/index.json`](market/index.json).
 
 ### From GitHub (recommended without the market)
 
@@ -48,11 +64,11 @@ installation selects it in `dsh.profile.bundles`, applies its
 ### From the release tarball
 
 Download
-[`dsh-client-ui-session-cost-0.1.0.tgz`](https://github.com/iskrantxusa/dsh-client-ui-session-cost/releases/download/v0.1.0/dsh-client-ui-session-cost-0.1.0.tgz)
+[`dsh-client-ui-session-cost-0.1.1.tgz`](https://github.com/iskrantxusa/dsh-client-ui-session-cost/releases/download/v0.1.1/dsh-client-ui-session-cost-0.1.1.tgz)
 and use **Plugins → Add plugin** with the local file, or:
 
 ```powershell
-dsh plugin add C:\path\to\dsh-client-ui-session-cost-0.1.0.tgz
+dsh plugin add C:\path\to\dsh-client-ui-session-cost-0.1.1.tgz
 ```
 
 ### Manual (only when you cannot use the plugin manager)
@@ -113,8 +129,8 @@ CJS-factory shape as the shipped client bundles.
 
 ## Requirements and caveats
 
-- A Web or Desktop DSH profile. HMR is the default and applies the patch live;
-  without HMR, restart DSH.
+- A Web or Desktop DSH profile; `engines.dsh` is `>=0.2.2-rc.1 <0.3.0`. HMR is
+  the default and applies the patch live; without HMR, restart DSH.
 - The estimate is reference information, not a billing record. Prices can
   change; verify against DeepSeek's page.
 - The plugin ships no telemetry and makes no network requests. It only reads

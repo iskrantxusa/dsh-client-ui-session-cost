@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "会话费用",
+    "description": "按 DeepSeek 官方价格在输入框下方显示会话费用估算。"
+  }
+}
