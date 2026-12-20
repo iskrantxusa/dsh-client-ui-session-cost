@@ -2,22 +2,65 @@
   "format": 1,
   "title": {
     "en": "IskrantX DSH plugins",
-    "zh": "IskrantX DSH 插件"
+    "zh": "IskrantX DSH 插件",
+    "ru": "Плагины IskrantX для DSH"
   },
   "description": {
     "en": "Small, focused DeepSeek Harness client plugins.",
-    "zh": "小而专注的 DeepSeek Harness 客户端插件。"
+    "zh": "小而专注的 DeepSeek Harness 客户端插件。",
+    "ru": "Небольшие клиентские плагины для DeepSeek Harness."
   },
   "plugins": [
     {
-      "name": "dsh-client-ui-session-cost",
+      "name": "dsh-client-ui-plan-shortcut",
       "title": {
-        "en": "Session cost pill",
-        "zh": "会话费用"
+        "en": "Plan mode shortcut",
+        "zh": "计划模式快捷键",
+        "ru": "Планирование по Ctrl+Shift+T"
       },
       "description": {
-        "en": "Shows an estimated session cost under the composer, priced with DeepSeek list rates (peak/off-peak, cache hit/miss).",
-        "zh": "在输入框下方显示会话费用估算，按 DeepSeek 官方价格（高峰/低谷、缓存命中/未命中）计算。"
+        "en": "Toggle DeepSeek Harness plan mode with Ctrl+Shift+T (Cmd+Shift+T on macOS); the shortcut is editable in Keyboard shortcuts.",
+        "zh": "用 Ctrl+Shift+T 一键切换 DeepSeek Harness 计划模式，可在「快捷键」中修改。",
+        "ru": "Переключает режим планирования DeepSeek Harness по Ctrl+Shift+T; сочетание меняется в «Сочетаниях клавиш»."
+      },
+      "icon": "https://raw.githubusercontent.com/iskrantxusa/dsh-client-ui-plan-shortcut/main/assets/icon.svg",
+      "author": "IskrantX",
+      "homepage": "https://github.com/iskrantxusa/dsh-client-ui-plan-shortcut#readme",
+      "repository": {
+        "url": "https://github.com/iskrantxusa/dsh-client-ui-plan-shortcut"
+      },
+      "metadata": {
+        "keywords": [
+          "plan-mode",
+          "plan mode",
+          "keyboard shortcut",
+          "plan shortcut"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797748157,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-client-ui-session-cost",
+      "title": {
+        "en": "Session cost pill (cost bottom)",
+        "zh": "会话费用（cost bottom）",
+        "ru": "Стоимость сессии (cost bottom)"
+      },
+      "description": {
+        "en": "Shows an estimated session cost pill — the cost bottom — in the composer dock, priced with DeepSeek list rates (peak/off-peak, cache hit/miss).",
+        "zh": "在输入框下方显示会话费用估算（cost bottom），按 DeepSeek 官方价格（高峰/低谷、缓存命中/未命中）计算。",
+        "ru": "Показывает оценку стоимости сессии (cost bottom) в доке композера по тарифам DeepSeek."
       },
       "icon": "https://raw.githubusercontent.com/iskrantxusa/dsh-client-ui-session-cost/main/preview.png",
       "author": "IskrantX",
@@ -25,14 +68,28 @@
       "repository": {
         "url": "https://github.com/iskrantxusa/dsh-client-ui-session-cost"
       },
+      "metadata": {
+        "keywords": [
+          "cost-bottom",
+          "cost bottom",
+          "cost-session",
+          "cost session",
+          "bottom-cost",
+          "session-cost",
+          "session cost",
+          "usage",
+          "tokens"
+        ]
+      },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1793454028,
+          "version": "0.1.1",
+          "publishTimestamp": 1797748083,
           "source": {
-            "type": "git",
-            "url": "https://github.com/iskrantxusa/dsh-client-ui-session-cost",
-            "commit": "58fc65afa5569564bbb9c20f61c3d3512be5187a"
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
           }
         }
       ]
