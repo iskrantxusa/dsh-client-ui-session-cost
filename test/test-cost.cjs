@@ -43,7 +43,7 @@ const mod = definition.factory((name) => {
 
 // The browser module id must match the package name exactly.
 assert.equal(definition.id, "dsh-client-ui-session-cost");
-assert.deepEqual([...mod.inject], ["slots"]);
+assert.deepEqual([...mod.inject], ["slots", "remote", "remote.account", "locale"]);
 assert.equal(typeof mod.SessionCostPill, "function");
 assert.equal(typeof mod.apply, "function");
 
@@ -119,6 +119,65 @@ assert.equal(calls[0].name, "conversation.composer.dock");
 assert.equal(calls[1].spec.name, "conversation.composer.dock");
 assert.equal(calls[1].spec.id, "cost");
 assert.equal(calls[1].spec.order, 2);
-assert.equal(calls[1].component, mod.SessionCostPill);
+assert.equal(typeof calls[1].component, "function");
 
-console.log("session-cost: all checks passed");
+// Balance formatting follows Platform Web's display rules.
+assert.equal(mod.formatBalance("0", "CNY"), "¥0.00");
+assert.equal(mod.formatBalance("0E-16", "CNY"), "¥0.00");
+assert.equal(mod.formatBalance("12.3456", "CNY"), "¥12.34");
+assert.equal(mod.formatBalance("1234.5", "USD"), "$1,234.50");
+assert.equal(mod.formatBalance("0.009", "USD"), "<$0.01");
+assert.equal(mod.formatBalance("-0.004", "USD"), "-$0.01");
+assert.equal(mod.formatBalance("-12.345", "USD"), "-$12.35");
+assert.equal(mod.formatBalance("0.5", "CNY"), "¥0.50");
+assert.equal(
+  mod.walletText([
+    { currency: "CNY", balance: "12.34" },
+    { currency: "USD", balance: "5.00" },
+  ]),
+  "¥12.34 · $5.00",
+);
+assert.equal(mod.walletText([{ currency: "EUR", balance: "1.00" }]), "");
+assert.equal(mod.walletText(null), "");
+
+(async () => {
+  // Balance reader passes client metadata and maps the Host result.
+  let seen;
+  const ready = mod.createBalanceReader({
+    remote: {
+      account: {
+        getBalance: async (meta) => {
+          seen = meta;
+          return {
+            ok: true,
+            value: {
+              status: "ready",
+              value: [{ currency: "CNY", balance: "12.34" }],
+              bonusWallets: [{ currency: "CNY", balance: "1.00" }],
+            },
+          };
+        },
+      },
+    },
+    locale: { getSnapshot: () => ({ active: "ru" }) },
+  });
+  const got = await ready();
+  assert.deepEqual(JSON.parse(JSON.stringify(got)), {
+    wallets: [{ currency: "CNY", balance: "12.34" }],
+    bonusWallets: [{ currency: "CNY", balance: "1.00" }],
+  });
+  assert.equal(seen.locale, "ru");
+  assert.equal(seen.version, "0.0.0");
+  assert.equal(seen.timezoneOffsetSeconds, -new Date().getTimezoneOffset() * 60);
+
+  // Signed out, failed reads, absent account and thrown calls all hide the balance.
+  const make = (account, locale = { getSnapshot: () => ({ active: "en" }) }) =>
+    mod.createBalanceReader({ remote: { account }, locale });
+  assert.equal(await make({ getBalance: async () => ({ ok: true, value: null }) })(), null);
+  assert.equal(await make({ getBalance: async () => ({ ok: true, value: { status: "failed" } }) })(), null);
+  assert.equal(await make({ getBalance: async () => ({ ok: false }) })(), null);
+  assert.equal(await make({ getBalance: async () => { throw new Error("down"); } })(), null);
+  assert.equal(await mod.createBalanceReader({ remote: {} })(), null);
+
+  console.log("session-cost: all checks passed");
+})();

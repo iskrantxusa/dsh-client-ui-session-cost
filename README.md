@@ -1,9 +1,10 @@
 # dsh-client-ui-session-cost
 
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) client
-plugin that adds a **session cost** estimate — a "cost bottom" — to the composer
-statistics dock, the small row directly below the message input, next to the
-existing speed and token pills.
+plugin that adds a **session cost** estimate — a "cost bottom" — and the
+signed-in **DeepSeek account balance** to the composer statistics dock, the
+small row directly below the message input, next to the existing speed and
+token pills.
 
 In plugin catalogs search for **cost-bottom**, **cost-session**, **bottom-cost**,
 or **session-cost** (or the same words with spaces): the package keywords, the
@@ -12,13 +13,13 @@ market index, and the registry description all carry the aliases.
 ![The dock with the cost pill](preview.png)
 
 ```
-Cost ≈ $0.15
+Cost ≈ $0.15 · Balance ¥123.45
 ```
 
-Hover the pill for the token buckets, the rates in force, and the model used.
-The number covers the whole Session (not just the loaded page of history)
-because it prices DSH's durable `tokenUsage` projection, and it updates as the
-Session streams.
+Hover the pill for the token buckets, the rates in force, the model used, and
+the account and bonus balances. The cost covers the whole Session (not just the
+loaded page of history) because it prices DSH's durable `tokenUsage` projection,
+and it updates as the Session streams.
 
 ## Install
 
@@ -68,11 +69,11 @@ installation selects it in `dsh.profile.bundles`, applies its
 ### From the release tarball
 
 Download
-[`dsh-client-ui-session-cost-0.1.3.tgz`](https://github.com/iskrantxusa/dsh-client-ui-session-cost/releases/download/v0.1.3/dsh-client-ui-session-cost-0.1.3.tgz)
+[`dsh-client-ui-session-cost-0.2.0.tgz`](https://github.com/iskrantxusa/dsh-client-ui-session-cost/releases/download/v0.2.0/dsh-client-ui-session-cost-0.2.0.tgz)
 and use **Plugins → Add plugin** with the local file, or:
 
 ```powershell
-dsh plugin add C:\path\to\dsh-client-ui-session-cost-0.1.3.tgz
+dsh plugin add C:\path\to\dsh-client-ui-session-cost-0.2.0.tgz
 ```
 
 ### Manual (only when you cannot use the plugin manager)
@@ -89,6 +90,23 @@ and add to `%USERPROFILE%\.dsh\profiles\desktop\cordis.patch.yml`:
 
 Do **not** combine the manual row with a bundle install: both insert the same
 row id. Remove the manual block before installing the bundle.
+
+## Account balance
+
+When DSH is signed in to a DeepSeek account, the pill also shows the wallet
+balance next to the cost: `Cost ≈ $0.15 · Balance ¥123.45` (or `$…` for a USD
+wallet; several wallets are joined with `·`). The balance is read through DSH's
+own `account.getBalance` Remote, so the Host performs the Platform request with
+the grant it already stores; no token reaches the plugin, and the plugin adds no
+new credentials. Positive amounts are truncated to cents and sub-cent amounts
+show `<¥0.01`, matching the account settings page.
+
+The pill refreshes the balance on mount, once a minute, and when the window
+regains focus (at most once per 30 seconds). Bonus wallets with a positive
+balance are listed in the tooltip as **Bonus balance**; the pill itself shows
+the regular wallets. When the user is signed out, uses an API-key model
+provider instead of the DeepSeek account, or the read fails, the pill falls
+back to the cost estimate alone.
 
 ## Rates
 
@@ -137,8 +155,12 @@ CJS-factory shape as the shipped client bundles.
   the default and applies the patch live; without HMR, restart DSH.
 - The estimate is reference information, not a billing record. Prices can
   change; verify against DeepSeek's page.
-- The plugin ships no telemetry and makes no network requests. It only reads
-  the Session projection DSH already keeps.
+- The balance is the DeepSeek account wallet shown by `account.getBalance`; it
+  is not available for API-key-only providers and may lag a top-up until the
+  next refresh.
+- The plugin ships no telemetry. It reads the Session projection DSH already
+  keeps and calls the Host's `account.getBalance` Remote; the Host makes the
+  only network request.
 
 ## Uninstall
 
@@ -149,20 +171,21 @@ command. For a manual install, delete the copied package and the
 ## Development
 
 ```
-lib/client.js       browser half: rates, tooltip, composer-dock entry
+lib/client.js       browser half: rates, tooltip, account balance, composer-dock entry
 lib/index.js        host half: empty apply
 cordis.patch.yml    bundle patch: inserts the ui-session-cost row
-test/test-cost.cjs  dependency-free pricing/registration checks
+test/test-cost.cjs  dependency-free pricing/balance/registration checks
 ```
 
 ```powershell
 node test/test-cost.cjs
-npm pack            # produces dsh-client-ui-session-cost-0.1.0.tgz
+npm pack            # produces dsh-client-ui-session-cost-0.2.0.tgz
 ```
 
 The test evaluates the bundle in a VM with a stub React and checks the
 official-rate math, peak/off-peak boundaries, display rounding, unknown-model
-fallback, and the exact `conversation.composer.dock` registration.
+fallback, balance formatting, the balance reader, and the exact
+`conversation.composer.dock` registration.
 
 ## License
 
