@@ -5,8 +5,9 @@ plugin that adds a **session cost** estimate — a "cost bottom" — to the comp
 statistics dock, the small row directly below the message input, next to the
 existing speed and token pills.
 
-In plugin catalogs search for **cost-bottom** (or **cost bottom**): the package
-keywords, the market index, and the registry description all carry the name.
+In plugin catalogs search for **cost-bottom**, **cost-session**, **bottom-cost**,
+or **session-cost** (or the same words with spaces): the package keywords, the
+market index, and the registry description all carry the aliases.
 
 ![The dock with the cost pill](preview.png)
 
@@ -67,11 +68,11 @@ installation selects it in `dsh.profile.bundles`, applies its
 ### From the release tarball
 
 Download
-[`dsh-client-ui-session-cost-0.1.2.tgz`](https://github.com/iskrantxusa/dsh-client-ui-session-cost/releases/download/v0.1.2/dsh-client-ui-session-cost-0.1.2.tgz)
+[`dsh-client-ui-session-cost-0.1.3.tgz`](https://github.com/iskrantxusa/dsh-client-ui-session-cost/releases/download/v0.1.3/dsh-client-ui-session-cost-0.1.3.tgz)
 and use **Plugins → Add plugin** with the local file, or:
 
 ```powershell
-dsh plugin add C:\path\to\dsh-client-ui-session-cost-0.1.2.tgz
+dsh plugin add C:\path\to\dsh-client-ui-session-cost-0.1.3.tgz
 ```
 
 ### Manual (only when you cannot use the plugin manager)
